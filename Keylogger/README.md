@@ -15,6 +15,8 @@ This project is a safe keyboard event monitor built with Python. It records only
 python app.py
 ```
 
+Click inside the lower text box and start typing to see events appear in the log.
+
 ## What It Does
 
 - Opens a small desktop window
