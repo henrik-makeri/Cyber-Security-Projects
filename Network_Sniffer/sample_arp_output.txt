@@ -1,0 +1,6 @@
+Interface: 192.168.1.25 --- 0x8
+  Internet Address      Physical Address      Type
+  192.168.1.1           a8-5e-45-12-34-56     dynamic
+  192.168.1.14          3c-52-82-aa-bb-cc     dynamic
+  192.168.1.19          50-eb-f6-11-22-33     dynamic
+  192.168.1.255         ff-ff-ff-ff-ff-ff     static
