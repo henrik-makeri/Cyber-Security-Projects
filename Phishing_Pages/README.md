@@ -22,6 +22,8 @@ python app.py
 
 Then open `http://127.0.0.1:5000`.
 
+To go directly to the training page, open `http://127.0.0.1:5000/demo`.
+
 ## What It Does
 
 - Serves a fake sign-in page for awareness training
