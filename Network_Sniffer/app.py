@@ -1,17 +1,17 @@
-# argparse is used so I can add a simple --sample option from the terminal.
+# argparse is used so I can add a simple --sample option from the terminal
 import argparse
 
-# re helps me match the lines that look like ARP device rows.
+# re helps me match the lines that look like ARP device rows
 import re
 
-# subprocess is used to run "arp -a" on the local machine.
+# subprocess is used to run "arp -a" on the local machine
 import subprocess
 
-# Path is only here so loading the sample file is easier.
+# Path is only here so loading the sample file is easier
 from pathlib import Path
 
 
-# I made one regex pattern so I can reuse it for every line.
+# I made one regex pattern so I can reuse it for every line
 arp_row_pattern = re.compile(
     r"^\s*(?P<ip>\d{1,3}(?:\.\d{1,3}){3})\s+"
     r"(?P<mac>(?:[0-9a-fA-F]{2}-){5}[0-9a-fA-F]{2})\s+"
@@ -20,12 +20,12 @@ arp_row_pattern = re.compile(
 
 
 def get_arp_text(use_sample):
-    # Demo mode uses the text file that comes with the project.
+    # demo mode uses the text file that comes with the project
     if use_sample:
         sample_file = Path(__file__).with_name("sample_arp_output.txt")
         return sample_file.read_text(encoding="utf-8")
 
-    # Live mode just runs the normal Windows arp command.
+    # live mode just runs the normal Windows arp command
     result = subprocess.run(
         ["arp", "-a"],
         capture_output=True,
@@ -36,7 +36,7 @@ def get_arp_text(use_sample):
 
 
 def read_devices_from_text(arp_text):
-    # I am just collecting the matching rows into a normal list.
+    # I am just collecting the matching rows into a normal list
     devices = []
 
     for line in arp_text.splitlines():
@@ -49,7 +49,7 @@ def read_devices_from_text(arp_text):
 
 
 def show_devices(devices):
-    # Prints a simple table to the terminal.
+    #prints a simple table to the terminal
     if not devices:
         print("No ARP devices found. Try --sample for a demo dataset.")
         return
@@ -65,7 +65,7 @@ def show_devices(devices):
 
 
 def main():
-    # This is just the small command-line setup section.
+    # small command-line setup section
     parser = argparse.ArgumentParser(description="Display local ARP table devices.")
     parser.add_argument(
         "--sample",
