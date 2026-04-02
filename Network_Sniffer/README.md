@@ -20,6 +20,14 @@ To use the bundled sample data instead of your machine's ARP cache:
 python app.py --sample
 ```
 
+Windows users can also double-click:
+
+```text
+run_network_sniffer.bat
+```
+
+The launcher lets you choose between live mode and demo mode.
+
 ## What It Does
 
 - Reads ARP entries from the local machine

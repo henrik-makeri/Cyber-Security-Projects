@@ -1,14 +1,20 @@
+// Getting the main elements from the page first.
 const form = document.getElementById("awareness-form");
 const result = document.getElementById("result");
 const message = document.getElementById("message");
 const flags = document.getElementById("flags");
 
-form.addEventListener("submit", async (event) => {
+form.addEventListener("submit", async function (event) {
+    // Stop the page from reloading when the form is submitted.
     event.preventDefault();
 
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
 
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    // This project is only a demo, so both fields just need fake values.
     if (!email || !password) {
         alert("Enter fake demo values in both fields.");
         return;
@@ -19,16 +25,21 @@ form.addEventListener("submit", async (event) => {
         headers: {
             "Content-Type": "application/json"
         },
-        body: JSON.stringify({ email, password })
+        body: JSON.stringify({
+            email: email,
+            password: password
+        })
     });
 
     const data = await response.json();
-    message.textContent = `${data.message} Email preview: ${data.email_preview}`;
+
+    // Show the result section after the server replies.
+    message.textContent = data.message + " Email preview: " + data.email_preview;
     flags.innerHTML = "";
 
-    for (const flag of data.red_flags) {
+    for (let i = 0; i < data.red_flags.length; i++) {
         const item = document.createElement("li");
-        item.textContent = flag;
+        item.textContent = data.red_flags[i];
         flags.appendChild(item);
     }
 
