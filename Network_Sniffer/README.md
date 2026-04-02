@@ -28,6 +28,8 @@ run_network_sniffer.bat
 
 The launcher lets you choose between live mode and demo mode.
 
+If you are just trying the project for the first time, demo mode is the easiest option.
+
 ## What It Does
 
 - Reads ARP entries from the local machine
