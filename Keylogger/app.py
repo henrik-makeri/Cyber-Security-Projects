@@ -1,30 +1,23 @@
-# Tkinter comes with Python, so I used it to make a quick desktop app window.
+# Tkinter comes with python, so I used it to make a quick desktop app window
 import tkinter as tk
 
-# This is just for adding the current date and time next to each key event.
 from datetime import datetime
-
-# Path makes saving the exported text file a little easier.
 from pathlib import Path
-
-# filedialog lets the user pick where to save the log file.
-# messagebox is just for the little popup after saving.
 from tkinter import filedialog, messagebox
 
 
-# Keeping these as globals is not the fanciest way, but it keeps the script easy to follow.
+# could improve these globals
 event_count = 0
 root = tk.Tk()
 counter_text = tk.StringVar()
 
 
 def update_counter():
-    # Simple helper so I do not repeat this line everywhere.
     counter_text.set("Captured events: " + str(event_count))
 
 
 def on_key_press(event):
-    # This function runs every time a key is pressed in the typing box.
+    # This runs every time a key is pressed
     global event_count
 
     event_count = event_count + 1
@@ -32,8 +25,7 @@ def on_key_press(event):
 
     now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     key_name = event.keysym
-
-    # Some keys have a visible character and some do not, so I handle both cases.
+    
     if event.char:
         key_char = repr(event.char)
     else:
@@ -45,7 +37,7 @@ def on_key_press(event):
 
 
 def clear_log():
-    # Clears the text area and resets the little counter at the top.
+    # clears the area & resets the counter
     global event_count
     log_box.delete("1.0", "end")
     event_count = 0
@@ -53,7 +45,7 @@ def clear_log():
 
 
 def export_log():
-    # Lets the user save the current log into a normal text file.
+    # can save the current log into a normal text file
     save_path = filedialog.asksaveasfilename(
         title="Export log",
         defaultextension=".txt",
@@ -69,7 +61,7 @@ def export_log():
     messagebox.showinfo("Export complete", "Saved log to:\n" + save_path)
 
 
-# Basic window setup.
+# Window
 root.title("Keyboard Event Monitor")
 root.geometry("760x480")
 
@@ -83,7 +75,7 @@ update_counter()
 counter_label = tk.Label(root, textvariable=counter_text, anchor="w")
 counter_label.pack(fill="x", padx=12)
 
-# This top text area is where the event log appears.
+# event log
 log_box = tk.Text(root, height=18, wrap="word")
 log_box.pack(fill="both", expand=True, padx=12, pady=12)
 log_box.insert(
@@ -91,7 +83,7 @@ log_box.insert(
     "Focus this window and type in the text area below to see events appear.\n\n",
 )
 
-# This lower box is the only place where key presses are tracked in this demo.
+# key presses
 input_box = tk.Text(root, height=5, wrap="word")
 input_box.pack(fill="both", expand=False, padx=12, pady=(0, 12))
 input_box.bind("<KeyPress>", on_key_press)
